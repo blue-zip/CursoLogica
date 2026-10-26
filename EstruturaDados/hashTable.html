@@ -19,6 +19,7 @@
         }
 
         class LinkedList{
+            // quantos pares valor/chave tem na lista
             #size 
             constructor(){
                 this.head = null
@@ -43,7 +44,7 @@
                     current = current.next
                 }
 
-                const newNode = new HashNode(key ,value)
+                const newNode = new HashNode(key, value)
 
                 if(this.head === null){ // estou adicionando o primeiro elemento da lista
                     this.head = newNode
@@ -112,6 +113,7 @@
         }
 
         class HashTable{
+            // quantos pares valor/chave tem ao todo na tabela
             #size
             constructor(maxSize){
                 this.#size = 0
@@ -127,15 +129,15 @@
                 return hashValue % this.max
             }
 
-            insert(key, value){
+            insert(key, value, replace){
                 const index = this.hash(key)
                 if(this.table[index] === undefined){
                     this.table[index] = new LinkedList()
                 }
                 
-                const result = this.table[index].append(key, value)
+                const result = this.table[index].append(key, value, replace)
                 if(result){
-                    this.size++
+                    this.#size++
                 }
             }
 
@@ -150,16 +152,33 @@
             }
 
             remove(key){
-                
+                const index = this.hash(key)
+
+                if(this.table[index] !== undefined) {
+                    //ja temos uma linked list
+                    const result = this.table[index].remove(key)
+
+                    if(result) {
+                        this.#size--
+                        if(this.table[index].isEmpty()) {
+                            this.table[index] = undefined
+                        }
+                    }
+                    return result
+                }
+
+                return false // chave nao encontrada
             }
         }
 
         const table = new HashTable(97) // 97 e número primo e funciona melhor em tabelas hash
         table.insert("daniel@serliv.com", "Daniel Morales")
-        table.get("daniel@serliv.com")
-        table.remove("daniel@serliv.com")
-        table.remove("daniel@gmail.com")
-        table.get("daniel@serliv.com")
+        console.log(table.get("daniel@serliv.com"))
+        table.insert("daniel@serliv.com", "Daniel Tapias Morales", true)
+        console.log(table.get("daniel@serliv.com"))
+        console.log(table.remove("daniel@serliv.com"))
+        console.log(table.remove("daniel@gmail.com"))
+        console.log(table.get("daniel@serliv.com"))
 
         
 
