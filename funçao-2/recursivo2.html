@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursivo</title>
+</head>
+<body>
+        <script>
+
+            function getPG(razao, limite, n = 1) {
+                
+                return (n * razao < limite) ? getPG(razao, limite, n * razao) : n
+            }
+
+
+            // console.log(getPG(2, 100)) // 64
+            console.log(getPG(3, 100)) // 81
+        </script>
+</body>
+</html>
