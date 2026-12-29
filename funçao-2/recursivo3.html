@@ -14,7 +14,7 @@
                 
                 let result = 1
 
-                for(let i = 1; i <= posicao; i++){
+                for(let i = 1; i < posicao; i++){
                     count1++
                     result *= razao
                 }
@@ -29,7 +29,7 @@
 
         function getPG2(razao, posicao){
             count2++
-            if (posicao === 0) {
+            if (posicao === 1) {
                 console.log("posicao é 0")
                 return 1
             }
@@ -39,6 +39,8 @@
 
         console.log(getPG2(2, 5))
         console.log(count2)
+
+        console.log(getPG2(4, 6))
 
             
         </script>
