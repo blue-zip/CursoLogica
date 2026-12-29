@@ -9,12 +9,15 @@
         <script>
 
             function getPG(razao, limite, n = 1) {
-                console.log("getPG " + n)
+                if(n <= 1) {
+                    return console.error("valor insuficente");
+                }
+                
                 if(n * razao < limite){
                     // return proximoPG(razao, limite, n)
                     return getPG(razao, limite, n * razao)
                 }
-                console.log("FIM getPG")
+            
                 return n
             }
 
@@ -25,7 +28,7 @@
             // }
 
             // console.log(getPG(2, 100)) // 64
-            console.log(getPG(3, 100)) // 81
+            console.log(getPG(0, 100)) // 81
         </script>
 </body>
 </html>
